@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Añadir Proyecto{% endblock %}
+
+{% block content %}
+    <h1>Añadir un Nuevo Proyecto</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Añadir Proyecto</button>
+    </form>
+{% endblock %}

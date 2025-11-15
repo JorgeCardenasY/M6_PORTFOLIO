@@ -1,0 +1,15 @@
+<header>
+    <nav>
+        <a href="{% url 'index' %}">Inicio</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'add_project' %}">Añadir Proyecto</a>
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Cerrar Sesión</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Iniciar Sesión</a>
+            <a href="{% url 'signup' %}">Registrarse</a>
+        {% endif %}
+    </nav>
+</header>

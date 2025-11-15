@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi Portafolio{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'amaru/style.css' %}">
+</head>
+<body>
+    {% include 'amaru/header.html' %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'amaru/footer.html' %}
+    <script src="{% static 'amaru/script.js' %}"></script>
+</body>
+</html>
